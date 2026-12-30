@@ -1,0 +1,38 @@
+# Dependencies
+node_modules/
+
+# Build outputs
+dist/
+build/
+.vercel/
+
+# Environment & secrets
+.env
+.env.*
+!.env.example
+backend/.env
+backend/.env.*
+!backend/.env.example
+frontend/.env
+frontend/.env.*
+!frontend/.env.example
+*.pem
+*.key
+client_secret*.json
+credentials*.json
+token*.json
+
+# Uploaded runtime files & local demo store
+backend/uploads/pdfs/*
+!backend/uploads/pdfs/.gitkeep
+backend/uploads/imports/*
+!backend/uploads/imports/.gitkeep
+backend/data/*.json
+
+# Logs & OS files
+*.log
+npm-debug.log*
+.DS_Store
+Thumbs.db
+.vscode/*
+!.vscode/extensions.json

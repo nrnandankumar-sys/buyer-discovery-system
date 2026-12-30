@@ -1,0 +1,25 @@
+{
+  "name": "buyer-discovery-system",
+  "version": "1.0.0",
+  "description": "AI-Powered International Buyer Discovery and Email Automation System",
+  "private": true,
+  "engines": {
+    "node": ">=20.0.0"
+  },
+  "scripts": {
+    "install:all": "npm install --prefix backend && npm install --prefix frontend",
+    "dev:backend": "npm run dev --prefix backend",
+    "dev:frontend": "npm run dev --prefix frontend",
+    "start:backend": "npm start --prefix backend",
+    "build:frontend": "npm run build --prefix frontend",
+    "test:backend": "node backend/tests/smoke-test.js"
+  },
+  "keywords": [
+    "buyer-discovery",
+    "gemini-ai",
+    "gmail-api",
+    "export-automation",
+    "mern"
+  ],
+  "license": "MIT"
+}
