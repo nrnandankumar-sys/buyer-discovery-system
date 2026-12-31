@@ -46,9 +46,19 @@ export function AuthProvider({ children }) {
       .finally(() => setLoading(false));
   }, [token]);
 
+  const parseAuthPayload = (res) => {
+    const payload = res?.data?.data;
+    if (!payload || !payload.token || !payload.user) {
+      throw new Error(
+        'Unexpected response from server (missing auth token). Verify VITE_API_URL points to the backend API and not the frontend site.'
+      );
+    }
+    return payload;
+  };
+
   const login = async (email, password) => {
     const res = await api.post('/auth/login', { email, password });
-    const { token: t, user: u } = res.data.data;
+    const { token: t, user: u } = parseAuthPayload(res);
     localStorage.setItem('tp_token', t);
     localStorage.setItem('tp_user', JSON.stringify(u));
     setToken(t);
@@ -58,7 +68,7 @@ export function AuthProvider({ children }) {
 
   const register = async (payload) => {
     const res = await api.post('/auth/register', payload);
-    const { token: t, user: u } = res.data.data;
+    const { token: t, user: u } = parseAuthPayload(res);
     localStorage.setItem('tp_token', t);
     localStorage.setItem('tp_user', JSON.stringify(u));
     setToken(t);

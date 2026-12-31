@@ -3,6 +3,7 @@ import { useNavigate } from 'react-router-dom';
 import { Ship, ArrowRight, ShieldCheck, Sparkles, Mail, Globe } from 'lucide-react';
 import { useAuth } from '../context/AuthContext';
 import { useToast } from '../context/ToastContext';
+import { extractApiErrorMessage } from '../services/api';
 
 export default function LoginPage() {
   const { login, register } = useAuth();
@@ -29,7 +30,7 @@ export default function LoginPage() {
       }
       navigate('/');
     } catch (err) {
-      showToast(err.response?.data?.message || 'Authentication failed.', 'error');
+      showToast(extractApiErrorMessage(err, 'Authentication failed.'), 'error', 6500);
     } finally {
       setBusy(false);
     }
@@ -42,7 +43,7 @@ export default function LoginPage() {
       showToast('Signed in with demo exporter account.', 'success');
       navigate('/');
     } catch (err) {
-      showToast(err.response?.data?.message || 'Demo login failed.', 'error');
+      showToast(extractApiErrorMessage(err, 'Demo login failed.'), 'error', 6500);
     } finally {
       setBusy(false);
     }
